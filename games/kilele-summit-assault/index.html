@@ -5,39 +5,54 @@
 <meta name="description" content="KILELE: Summit Assault - a top-down soldier shooter. Fight up the mountain and plant your nation flag on the summit.">
 <meta property="og:title" content="KILELE: Summit Assault"><meta property="og:description" content="Fight up the mountain. Plant your nation flag on the summit.">
 <meta name="claude:search" content="A playable top-down soldier shooter. Fight enemy soldiers across three mountain stages, dodge mines and mortar strikes, and plant your nation's flag (Tanzania, Kenya or Uganda) on the summit. Realistic drawn soldiers, difficulty levels and a booth leaderboard.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
+<meta name="theme-color" content="#050814">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{box-sizing:border-box}
 *{box-sizing:border-box}
-html,body{margin:0;background:#050814;color:#e8f6ff;font-family:'Trebuchet MS',system-ui,sans-serif;height:100%}
-#w{position:relative;max-width:960px;margin:0 auto;padding:8px}
-canvas{width:100%;display:block;border-radius:12px;background:#070b1a;touch-action:none;cursor:crosshair}
-#ov{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;background:rgba(5,8,20,.9);border-radius:12px;overflow:auto;padding:10px}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#050814;color:#e8f6ff;font-family:'Trebuchet MS',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input{-webkit-user-select:text;user-select:text}
+#w{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#stage{position:relative;width:800px;height:500px;flex:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#070b1a;touch-action:none;cursor:crosshair}
+#ov{position:absolute;left:0;top:0;width:800px;height:500px;transform:scale(var(--s,1));transform-origin:0 0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,20,.93);overflow:hidden;padding:14px}
 #ov.h{display:none}
-.card{text-align:center;max-width:620px;width:100%}
-h1{margin:0;font-size:clamp(26px,6vw,46px);font-style:italic;letter-spacing:1px;color:#9fe870;text-shadow:0 0 18px #3a8a1f}
-.tag{color:#c9d6a8;font-style:italic;margin:6px 0 12px}
-.rule{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 12px;font-weight:700}
-.rule span{padding:6px 12px;border-radius:8px;border:1px solid}
+.card{text-align:center;width:100%;max-width:640px}
+h1{margin:0;font-size:46px;font-style:italic;letter-spacing:1px;color:#9fe870;text-shadow:0 0 18px #3a8a1f;line-height:1.1}
+.tag{color:#c9d6a8;font-style:italic;margin:4px 0 6px;font-size:15px}
+.rule{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 8px;font-weight:700;font-size:14px}
+.rule span{padding:5px 10px;border-radius:8px;border:1px solid}
 .r{color:#ff6b6b}.b{color:#ffb02e}.g{color:#ffd24a}
-button{font:inherit;font-weight:800;font-size:18px;padding:12px 26px;margin:5px;border-radius:10px;border:2px solid #ffd24a;background:#ffd24a;color:#1a1400;cursor:pointer}
+button{font:inherit;font-weight:800;font-size:17px;padding:10px 24px;margin:4px;border-radius:10px;border:2px solid #ffd24a;background:#ffd24a;color:#1a1400;cursor:pointer}
 button.s{background:transparent;color:#9fe870;border-color:#9fe870}
-input{font:inherit;font-size:18px;padding:10px;border-radius:8px;border:2px solid #9fe870;background:#0a1230;color:#fff;text-align:center;width:190px;text-transform:uppercase}
-small{color:#8fa3c7;display:block;margin-top:8px}
-.sc{font-size:clamp(40px,10vw,72px);font-weight:900;color:#ffd24a;text-shadow:0 0 20px #ff9d00;line-height:1}
-.ti{display:inline-block;margin:8px 0;padding:6px 18px;border:2px solid #ffd24a;border-radius:8px;font-weight:800;color:#ffd24a;font-style:italic}
-.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+#nt button,#df button{font-size:14px;padding:7px 14px}
+input{font:inherit;font-size:17px;padding:8px;border-radius:8px;border:2px solid #9fe870;background:#0a1230;color:#fff;text-align:center;width:180px;text-transform:uppercase}
+small{color:#8fa3c7;display:block;margin-top:6px;font-size:12px}
+.sc{font-size:60px;font-weight:900;color:#ffd24a;text-shadow:0 0 20px #ff9d00;line-height:1;margin-top:6px}
+.ti{display:inline-block;margin:8px 0;padding:5px 16px;border:2px solid #ffd24a;border-radius:8px;font-weight:800;color:#ffd24a;font-style:italic;font-size:16px}
+.st{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .st div{border:1px solid #3a7a3a;border-radius:8px;padding:6px;font-size:12px;color:#9fb4d8}
 .st b{display:block;font-size:22px;color:#fff}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;width:100%}
 .lb{width:100%;border-collapse:collapse;margin:6px 0}
-.lb td{padding:5px 10px;border-bottom:1px solid #223}
+.lb td{padding:4px 10px;border-bottom:1px solid #223;font-size:14px}
 .lb tr.me td{background:#4a3a00;color:#ffd24a;font-weight:800}
-.gap{color:#c9a8ff;font-weight:800;margin:6px 0}
-#pb{display:none;position:absolute;right:22px;bottom:22px;width:88px;height:88px;border-radius:50%;padding:0;font-size:16px;background:rgba(255,120,60,.4);color:#fff;border-color:#ff9d5a}
-@media(pointer:coarse){#pb{display:block}}
+.gap{color:#c9a8ff;font-weight:800;margin:0 0 6px}
+#tl{display:none;position:fixed;inset:0;z-index:5;touch-action:none}
+body.touch.playing #tl{display:block}
+.ring{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:3px solid rgba(255,255,255,.35);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ring.on{border-color:rgba(159,232,112,.9);background:rgba(159,232,112,.12)}
+.ring i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.35)}
+#rr i{background:rgba(255,140,60,.55)}
+#rr b{position:absolute;font-size:12px;color:#fff;opacity:.8;pointer-events:none}
+#rot{display:none;position:fixed;inset:0;z-index:20;background:#050814;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:1.4}
+@media (orientation:portrait){body.touch #rot{display:flex}}
 </style></head><body>
-<div id="w"><canvas id="c" width="800" height="500"></canvas><button id="pb">FIRE</button>
-<div id="ov"></div></div>
+<div id="w"><div id="stage"><canvas id="c" width="800" height="500"></canvas><div id="ov"></div></div></div>
+<div id="tl"><div class="ring" id="rl"><i></i></div><div class="ring" id="rr"><i></i><b>FIRE</b></div></div>
+<div id="rot"><div style="font-size:54px">📱</div>Rotate your phone<br>to landscape to play</div>
 <script>
 const C=document.getElementById('c'),X=C.getContext('2d'),W=800,H=500,OV=document.getElementById('ov'),TAU=Math.PI*2;
 const rnd=(a,b)=>a+Math.random()*(b-a),dist=(a,b,c,d)=>Math.hypot(a-c,b-d);
@@ -84,13 +99,14 @@ function upd(dt){
  tm+=dt;left-=dt;if(left<=0){end('TIME OUT');return}
  let dx=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0),dy=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0);
  if(ptr&&dist(ptr.x,ptr.y,P.x,P.y)>14){dx=ptr.x-P.x;dy=ptr.y-P.y}
+ if(JL&&JL.m>10){dx=JL.x;dy=JL.y}
  const m=Math.hypot(dx,dy);
  if(m>0){dx/=m;dy/=m;const mud=A.sl.some(s=>dist(P.x,P.y,s.x,s.y)<s.r),sp=120*dt*(mud?.5:1),ox=P.x,oy=P.y;
   let nx=Math.min(780,Math.max(20,P.x+dx*sp));if(!rectHit(nx,P.y,10))P.x=nx;let ny=Math.min(480,Math.max(80,P.y+dy*sp));if(!rectHit(P.x,ny,10))P.y=ny;trav+=dist(ox,oy,P.x,P.y);if(!ma())P.a=Math.atan2(dy,dx)}
  let tg=null,bd=420;for(const e of A.en)if(e.hp>0){const d=dist(P.x,P.y,e.x,e.y);if(d<bd&&clear(P.x,P.y,e.x,e.y)){bd=d;tg=e}}
- if(ma())P.a=Math.atan2(mouse.y-P.y,mouse.x-P.x);else if(tg)P.a=Math.atan2(tg.y-P.y,tg.x-P.x);
+ if(JR&&JR.m>14)P.a=JR.a;else if(ma())P.a=Math.atan2(mouse.y-P.y,mouse.x-P.x);else if(tg)P.a=Math.atan2(tg.y-P.y,tg.x-P.x);
  P.inv-=dt;P.cd-=dt;P.fl-=dt;
- if((keys[' ']||mdown)&&P.cd<=0){P.cd=.26;P.fl=.07;const a=P.a+rnd(-.03,.03);B.push({x:P.x+Math.cos(P.a)*28-Math.sin(P.a)*5,y:P.y+Math.sin(P.a)*28+Math.cos(P.a)*5,vx:Math.cos(a)*440,vy:Math.sin(a)*440,l:1.2});beep(220,.05,.03)}
+ if((keys[' ']||mdown||JR)&&P.cd<=0){P.cd=.26;P.fl=.07;const a=P.a+rnd(-.03,.03);B.push({x:P.x+Math.cos(P.a)*28-Math.sin(P.a)*5,y:P.y+Math.sin(P.a)*28+Math.cos(P.a)*5,vx:Math.cos(a)*440,vy:Math.sin(a)*440,l:1.2});beep(220,.05,.03)}
  for(let i=B.length-1;i>=0;i--){const b=B[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;let rm=b.l<=0||b.x<0||b.x>W||b.y<0||b.y>H||rectHit(b.x,b.y,2);
   if(!rm)for(const e of A.en){if(e.hp>0&&dist(b.x,b.y,e.x,e.y)<11*ET[e.t].sc){e.hp--;e.fl=.12;e.al=1;rm=1;if(e.hp<=0)kill(e);break}}
   if(rm)B.splice(i,1)}
@@ -123,27 +139,30 @@ function end(msg){st='over';
  try{localStorage.setItem('kilele_lb_'+dif,JSON.stringify(lb.slice(0,20).map(({n,s})=>({n,s}))))}catch(e){}
  const gap=rank<=3?(rank==1?'BOOTH CHAMPION!':'YOU ARE IN THE TOP 3!'):(third-R.score+1).toLocaleString()+' POINTS TO TOP 3';
  const rows=lb.slice(0,5).map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${r.n}</td><td align="right">${r.s.toLocaleString()}</td></tr>`).join('')+(rank>5?`<tr class="me"><td>${rank}</td><td>${name}</td><td align="right">${R.score.toLocaleString()}</td></tr>`:'');
- OV.className='';OV.innerHTML=`<div class="card"><h1>${won?'MISSION COMPLETE':'MISSION FAILED'}</h1><small>${msg} · ${FE[nat]} ${nat} · ${dif}${DD().sc!=1?' (score x'+DD().sc+')':''}</small><div class="sc">${R.score.toLocaleString()}</div><div class="ti">${ti.toUpperCase()}</div>
- <div class="st"><div><b>${R.cores}/3</b>AREAS</div><div><b>${R.kills}</b>ENEMIES DOWN</div><div><b>${eff}%</b>ROUTE EFFICIENCY</div><div><b>${R.hits}</b>HITS TAKEN</div></div>
- <div class="gap">${gap}</div><table class="lb"><tr><td colspan=3 style="color:#ffd24a;font-weight:800">BOOTH TOP 5</td></tr>${rows}</table>
- <button id="pa">PLAY AGAIN</button><button class="s" id="np">NEW PLAYER</button></div>`;
- document.getElementById('pa').onclick=startRun;document.getElementById('np').onclick=menu}
-function menu(){st='menu';A=null;OV.className='';OV.innerHTML=`<div class="card"><h1>KILELE</h1><div style="font-size:20px;letter-spacing:4px;color:#ffd24a;font-weight:800">SUMMIT ASSAULT</div>
+ OV.className='';OV.innerHTML=`<div class="card" style="max-width:none"><div class="res"><div><h1 style="font-size:34px">${won?'MISSION COMPLETE':'MISSION FAILED'}</h1><small>${msg} · ${FE[nat]} ${nat} · ${dif}${DD().sc!=1?' (score x'+DD().sc+')':''}</small><div class="sc">${R.score.toLocaleString()}</div><div class="ti">${ti.toUpperCase()}</div>
+ <div class="st"><div><b>${R.cores}/3</b>AREAS</div><div><b>${R.kills}</b>ENEMIES DOWN</div><div><b>${eff}%</b>ROUTE EFFICIENCY</div><div><b>${R.hits}</b>HITS TAKEN</div></div></div>
+ <div><div class="gap">${gap}</div><table class="lb"><tr><td colspan=3 style="color:#ffd24a;font-weight:800">BOOTH TOP 5</td></tr>${rows}</table></div></div>
+ <div style="margin-top:10px"><button id="pa">PLAY AGAIN</button><button class="s" id="np">NEW PLAYER</button></div></div>`;
+ 
+document.getElementById('pa').onclick=startRun;document.getElementById('np').onclick=menu}
+function menu(){st='menu';A=null;OV.className='';OV.innerHTML=`<div class="card"><h1>KILELE</h1><div style="font-size:18px;letter-spacing:4px;color:#ffd24a;font-weight:800">SUMMIT ASSAULT</div>
  <div class="tag">Fight up the mountain. Plant your nation's flag on the summit.</div>
  <div class="rule"><span class="r">SHOOT SOLDIERS</span><span class="b">DODGE MINES &amp; MORTARS</span><span class="g">PLANT THE FLAG</span></div>
  <div>Callsign: <input id="nm" maxlength="8" value="${name==='PLAYER'?'':name}" placeholder="PLAYER"></div>
- <div id="nt">${FL.map(k=>`<button class="${k==nat?'':'s'}" data-n="${k}" style="font-size:14px;padding:8px 14px">${FE[k]} ${k}</button>`).join('')}</div>
- <div id="df">${Object.keys(DFS).map(k=>`<button class="${k==dif?'':'s'}" data-d="${k}" style="font-size:14px;padding:8px 14px">${k}</button>`).join('')}</div><small style="margin:0 0 8px">${DFS[dif].d}</small><button id="go">DEPLOY</button><small><a href="../../" style="color:#9fe870">← Back to Kilele Games</a></small>
- <small>WASD / Arrows = move · Space or mouse click = fire (mouse aims, otherwise auto-aim)<br>Touch: drag to move + FIRE button · Medkits restore HP · Mud slows you · Orange diamond = mine</small></div>`;
- document.querySelectorAll('#df button,#nt button').forEach(b=>b.onclick=()=>{const v=document.getElementById('nm').value.trim().toUpperCase().slice(0,8);if(v)name=v;if(b.dataset.d)dif=b.dataset.d;if(b.dataset.n)nat=b.dataset.n;menu()});
- document.getElementById('go').onclick=()=>{name=(document.getElementById('nm').value.trim()||'PLAYER').toUpperCase().slice(0,8);startRun()}}
+ <div id="nt">${FL.map(k=>`<button class="${k==nat?'':'s'}" data-n="${k}">${FE[k]} ${k}</button>`).join('')}</div>
+ <div id="df">${Object.keys(DFS).map(k=>`<button class="${k==dif?'':'s'}" data-d="${k}">${k}</button>`).join('')}</div><small style="margin:0 0 4px">${DFS[dif].d}</small><button id="go">DEPLOY</button>
+ <small>${document.body.classList.contains('touch')?'Left thumb: move · Right thumb: aim &amp; fire (hold) · auto-aim helps':'WASD / arrows move · Space or click fires (mouse aims, otherwise auto-aim)'}</small>
+ <small>Medkits restore HP · Mud slows you · Orange diamond = mine · <a href="../../" style="color:#9fe870">← Back to Kilele Games</a></small></div>`;
+ 
+document.querySelectorAll('#df button,#nt button').forEach(b=>b.onclick=()=>{const v=document.getElementById('nm').value.trim().toUpperCase().slice(0,8);if(v)name=v;if(b.dataset.d)dif=b.dataset.d;if(b.dataset.n)nat=b.dataset.n;menu()});
+ document.getElementById('go').onclick=()=>{name=(document.getElementById('nm').value.trim()||'PLAYER').toUpperCase().slice(0,8);goFS();startRun()}}
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();keys[e.key.length==1?e.key.toLowerCase():e.key]=1});
 addEventListener('keyup',e=>{delete keys[e.key.length==1?e.key.toLowerCase():e.key]});
 function pp(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 C.onpointerdown=e=>{if(e.pointerType=='mouse'){mouse=pp(e);mt=GT;mdown=1}else ptr=pp(e)};
 C.onpointermove=e=>{if(e.pointerType=='mouse'){mouse=pp(e);mt=GT}else if(ptr)ptr=pp(e)};
 addEventListener('pointerup',()=>{ptr=null;mdown=0});
-const pb=document.getElementById('pb');pb.onpointerdown=e=>{e.preventDefault();keys[' ']=1};pb.onpointerup=pb.onpointerleave=()=>{delete keys[' ']};
+
 
 function glow(c,b){X.shadowColor=c;X.shadowBlur=b}
 function poly(x,y,r,k,rot=0){X.beginPath();for(let i=0;i<k;i++){const a=rot+i*TAU/k;X.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}X.closePath()}
@@ -224,6 +243,22 @@ function draw(){
  X.fillStyle='rgba(8,20,30,.8)';X.fillRect(W/2-170,H-52,340,32);X.fillStyle=st=='bet'||st=='win'?'#ffd24a':'#fff';X.fillText(msg,W/2,H-30);
 }
 let last=performance.now();
-function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;GT+=dt;shake=Math.max(0,shake-dt);for(const p of pops)p.l-=dt;pops=pops.filter(p=>p.l>0);upd(dt);draw();requestAnimationFrame(loop)}
+function loop(t){document.body.classList.toggle('playing',!!A&&st!='over'&&st!='menu');const dt=Math.min(.05,(t-last)/1000);last=t;GT+=dt;shake=Math.max(0,shake-dt);for(const p of pops)p.l-=dt;pops=pops.filter(p=>p.l>0);upd(dt);draw();requestAnimationFrame(loop)}
+const wEl=document.getElementById('w'),stage=document.getElementById('stage');
+function fit(){const cs=getComputedStyle(wEl),vw=wEl.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),vh=wEl.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),s=Math.max(.2,Math.min(vw/800,vh/500));stage.style.width=800*s+'px';stage.style.height=500*s+'px';stage.style.setProperty('--s',s)}
+if(matchMedia('(pointer:coarse) and (hover:none)').matches)document.body.classList.add('touch');
+let JL=null,JR=null;
+const tl=document.getElementById('tl'),rl=document.getElementById('rl'),rrg=document.getElementById('rr'),RAD=55;
+function ringSet(el,x,y,kx,ky,on){el.style.left=x+'px';el.style.top=y+'px';el.firstElementChild.style.transform=`translate(${kx}px,${ky}px)`;el.classList.toggle('on',on)}
+const restL=()=>ringSet(rl,110,innerHeight-110,0,0,0),restR=()=>ringSet(rrg,innerWidth-110,innerHeight-110,0,0,0);
+function layout(){fit();if(!JL)restL();if(!JR)restR()}
+addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,200));layout();
+tl.onpointerdown=e=>{e.preventDefault();try{tl.setPointerCapture(e.pointerId)}catch(_){}
+ const o={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:0,y:0,m:0,a:0};
+ if(e.clientX<innerWidth/2){if(!JL){JL=o;ringSet(rl,o.ox,o.oy,0,0,1)}}else if(!JR){JR=o;ringSet(rrg,o.ox,o.oy,0,0,1)}};
+tl.onpointermove=e=>{for(const [j,r] of [[JL,rl],[JR,rrg]]){if(j&&j.id==e.pointerId){let dx=e.clientX-j.ox,dy=e.clientY-j.oy;const m=Math.hypot(dx,dy);if(m>RAD){dx*=RAD/m;dy*=RAD/m}j.x=dx/RAD;j.y=dy/RAD;j.m=Math.min(m,RAD);j.a=Math.atan2(dy,dx);r.firstElementChild.style.transform=`translate(${dx}px,${dy}px)`}}};
+const tup=e=>{if(JL&&JL.id==e.pointerId){JL=null;restL()}if(JR&&JR.id==e.pointerId){JR=null;restR()}};
+tl.onpointerup=tl.onpointercancel=tup;tl.oncontextmenu=e=>e.preventDefault();
+function goFS(){if(!document.body.classList.contains('touch'))return;try{const e=document.documentElement;(e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):Promise.reject()).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(_){}}
 menu();requestAnimationFrame(loop);
 </script></body></html>
