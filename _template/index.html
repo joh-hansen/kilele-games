@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NEW GAME</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+html,body{margin:0;background:#050814;color:#e8f6ff;font-family:'Trebuchet MS',system-ui,sans-serif}
+#w{max-width:960px;margin:0 auto;padding:8px}
+canvas{width:100%;display:block;border-radius:12px;background:#070b1a;touch-action:none}
+a{color:#9fe870}
+</style></head><body>
+<div id="w"><canvas id="c" width="800" height="500"></canvas><small><a href="../../">&larr; Back to Kilele Games</a></small></div>
+<script>
+// Use RELATIVE paths for any asset (e.g. "assets/hero.png"), never "/assets/...".
+// Prefix every localStorage key with your game's slug, e.g. "newgame_best".
+const KEY='newgame_best';
+const C=document.getElementById('c'),X=C.getContext('2d');let x=400,t=0;
+function loop(ts){X.fillStyle='#070b1a';X.fillRect(0,0,800,500);x=400+Math.sin(ts/500)*200;X.fillStyle='#9fe870';X.fillRect(x-20,230,40,40);
+ X.fillStyle='#fff';X.font='20px sans-serif';X.textAlign='center';X.fillText('NEW GAME - edit me',400,100);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

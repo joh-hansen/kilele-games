@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Kilele Games</title>
+<meta name="description" content="Kilele Games: a growing collection of small browser games, built for East Africa and beyond.">
+<meta property="og:title" content="Kilele Games"><meta property="og:description" content="Small browser games. Play instantly, no install.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#070b14;--card:#0e1626;--line:#1f2d49;--tx:#e8eef8;--mu:#8fa3c7;--ac:#9fe870;--gd:#ffd24a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#14305a 0,var(--bg) 60%);color:var(--tx);font-family:'Trebuchet MS',system-ui,sans-serif;min-height:100vh}
+header{max-width:1000px;margin:0 auto;padding:40px 18px 10px;text-align:center}
+h1{margin:0;font-size:clamp(30px,7vw,54px);font-style:italic;letter-spacing:1px;color:var(--ac);text-shadow:0 0 20px #3a8a1f}
+h1 span{color:var(--gd)}
+p.sub{color:var(--mu);margin:8px 0 18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+input{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);width:min(320px,100%)}
+.tag{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mu);cursor:pointer}
+.tag.on{border-color:var(--ac);color:var(--ac)}
+main{max-width:1000px;margin:0 auto;padding:14px 18px 50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .15s,border-color .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--ac);outline:none}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1020}
+.body{padding:12px 14px 14px}
+.body h2{margin:0 0 6px;font-size:18px}
+.body p{margin:0 0 10px;color:var(--mu);font-size:14px;line-height:1.4}
+.chips .cat{background:#1d3b1f;color:#9fe870}
+.chips span{display:inline-block;font-size:11px;margin:0 4px 4px 0;padding:3px 8px;border-radius:999px;background:#13203a;color:#9db4de}
+.play{float:right;font-weight:800;color:var(--gd);font-size:14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:30px}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:0 18px 30px}
+footer a{color:var(--ac)}
+</style></head><body>
+<header><h1>KILELE <span>GAMES</span></h1><p class="sub">Browser games of every kind: action, puzzle, strategy, quiz and more.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search games..." aria-label="Search games"></div><div class="bar" id="tags"></div></header>
+<main id="grid"></main>
+<footer><span id="count"></span> · <a href="https://github.com/" rel="noopener">Source on GitHub</a></footer>
+<script src="games.js"></script>
+<script>
+const G=window.GAMES||[],grid=document.getElementById('grid'),q=document.getElementById('q'),cats=document.getElementById('tags');let cat='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all=[...new Set(G.map(g=>g.category||'Other'))].sort();
+function chips(){cats.innerHTML=['All',...all].map(t=>`<button class="tag ${(t=='All'&&!cat)||t==cat?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');cats.querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.t=='All'?'':b.dataset.t;chips();render()})}
+function render(){const s=q.value.trim().toLowerCase();
+ const list=G.filter(g=>(!cat||(g.category||'Other')==cat)&&(!s||(g.title+' '+g.desc+' '+(g.category||'')+' '+(g.tags||[]).join(' ')).toLowerCase().includes(s)));
+ grid.innerHTML=list.length?list.map(g=>`<a class="card" href="${esc(g.url)}"><img src="${esc(g.thumb)}" alt="" loading="lazy"><div class="body"><span class="play">PLAY ▶</span><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p><div class="chips"><span class="cat">${esc(g.category||'Other')}</span>${(g.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></a>`).join(''):'<div class="empty">No games found.</div>';
+ document.getElementById('count').textContent=G.length+(G.length==1?' game':' games')}
+q.oninput=render;chips();render();
+</script></body></html>
