@@ -8,6 +8,8 @@ A growing collection of independent browser games across many categories (action
 | Game | Category | Folder |
 |---|---|---|
 | KILELE: Summit Assault (soldier shooter) | Action | `games/kilele-summit-assault/` |
+| Konda: Daladala Conductor (3D time management) | Management | `games/konda/` |
+| Great Migration (3D wildebeest herd, Three.js) | Survival | `games/great-migration/` |
 | Boda Boda Rush 3D (motorbike taxi, Three.js) | Action | `games/boda-boda-rush-3d/` |
 | Boda Boda Rush Classic (2D version) | Action | `games/boda-boda-rush/` |
 
